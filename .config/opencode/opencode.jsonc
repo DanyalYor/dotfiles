@@ -4,5 +4,9 @@
     "edit": "allow",
     "bash": "allow",
     "webfetch": "allow"
-  }
+  },
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    "github:postmanlabs/postman-plugin"
+  ]
 }

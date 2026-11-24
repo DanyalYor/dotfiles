@@ -109,51 +109,9 @@ return {
                 },
             },
             themes = {
-                -- Tokyo Night
-                { name = "Tokyo Night (Night)",    colorscheme = "tokyonight-night" },
-                { name = "Tokyo Night (Storm)",    colorscheme = "tokyonight-storm" },
-                { name = "Tokyo Night (Day)",      colorscheme = "tokyonight-day" },
-
-                -- Catppuccin
-                { name = "Catppuccin (Latte)",     colorscheme = "catppuccin-latte",     background = "light" },
-                { name = "Catppuccin (Frappe)",    colorscheme = "catppuccin-frappe",    background = "dark" },
-                { name = "Catppuccin (Macchiato)", colorscheme = "catppuccin-macchiato", background = "dark" },
-                { name = "Catppuccin (Mocha)",     colorscheme = "catppuccin-mocha",     background = "dark" },
-
                 -- Kanagawa
                 { name = "Kanagawa (Dragon)",      colorscheme = "kanagawa-dragon" },
-                { name = "Kanagawa (Lotus)",       colorscheme = "kanagawa-lotus" },
-                { name = "Kanagawa (Wave)",        colorscheme = "kanagawa-wave" },
 
-                -- Nightfox
-                { name = "Nightfox (Nordfox)",     colorscheme = "nordfox" },
-                { name = "Nightfox (Duskfox)",     colorscheme = "duskfox" },
-                { name = "Nightfox (Carbonfox)",   colorscheme = "carbonfox" },
-                { name = "Nightfox (Terafox)",     colorscheme = "terafox" },
-                { name = "Nightfox (Dayfox)",      colorscheme = "dayfox",               background = "light" },
-                { name = "Nightfox (Dawnfox)",     colorscheme = "dawnfox",              background = "light" },
-
-                -- Rose Pine
-                { name = "Rose Pine (Main)",       colorscheme = "rose-pine" },
-                { name = "Rose Pine (Dawn)",       colorscheme = "rose-pine-dawn",       background = "light" },
-
-                -- Gruvbox (explicit light/dark)
-                {
-                    name = "Gruvbox (Dark)",
-                    colorscheme = "gruvbox",
-                    before = function()
-                        vim.opt.background = "dark"
-                        vim.cmd("runtime! colors/gruvbox.vim")
-                    end,
-                },
-                {
-                    name = "Gruvbox (Light)",
-                    colorscheme = "gruvbox",
-                    before = function()
-                        vim.opt.background = "light"
-                        vim.cmd("runtime! colors/gruvbox.vim")
-                    end,
-                },
                 -- Add more themes
             },
             on_change = function(theme)
