@@ -7,3 +7,5 @@
 7. When end-to-end testing a product, be picky about UI and obsessed with pixel perfection. Fix anything that looks off, even if unrelated.
 8. Apply the same standard to engineering excellence: fix lint, test failures, and flakiness when spotted, even if unrelated to current work.
 9. Before using any harness feature that spawns a large swarm of subagents (opencode's Task/agent spawning, parallel subagents, etc.), explain the tradeoffs and ask for explicit approval.
+10. Always use conventional commit messages.
+11. Keep anything that enters agent context, such as AGENTS.md, as concise as possible.
