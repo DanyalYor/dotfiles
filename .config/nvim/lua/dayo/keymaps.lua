@@ -10,10 +10,19 @@ map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 map("n", "<leader>e", ":NvimTreeToggle<CR>", { desc = "Toggle file explorer" })
 
 -- format
-map("n", "<leader>fm", vim.lsp.buf.format, { desc = "Format file" })
+map("n", "<leader>fm", function()
+    require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format file" })
 
 -- lsp
-map({ "n" }, "<leader>k", vim.lsp.buf.signature_help, { desc = "Show function signature" })
+map({ "n" }, "<leader>k", function()
+    -- signature help needs the cursor inside the call, not on "("
+    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+    if vim.api.nvim_get_current_line():sub(col + 1, col + 1) == "(" then
+        vim.api.nvim_win_set_cursor(0, { row, col + 1 })
+    end
+    vim.lsp.buf.signature_help()
+end, { desc = "Show function signature" })
 
 -- buffer control
 map("n", "<Tab>", ":BufferNext<CR>", { desc = "Switch to next tab" })

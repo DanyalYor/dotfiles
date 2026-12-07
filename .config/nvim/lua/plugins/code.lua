@@ -12,19 +12,10 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "lua_ls", "pylsp", "clangd" },
+                ensure_installed = { "lua_ls", "basedpyright", "clangd" },
+                -- pylsp's Jedi cannot infer common patterns like `with open(...) as f`
+                automatic_enable = { exclude = { "pylsp" } },
             })
-
-            -- Disable pylsp diagnostic plugins
-            local cfg = vim.lsp.config.pylsp or {}
-            cfg.settings = vim.tbl_deep_extend("force", cfg.settings or {}, {
-                pylsp = {
-                    plugins = {
-                        pycodestyle = { enabled = false },
-                    },
-                },
-            })
-            vim.lsp.config.pylsp = cfg
         end,
     },
 
@@ -34,6 +25,31 @@ return {
         config = true
         -- use opts = {} for passing setup options
         -- this is equivalent to setup({}) function
+    },
+
+    -- formatting (prettier handles markdown)
+    {
+        "stevearc/conform.nvim",
+        lazy = false,
+        config = function()
+            require("conform").setup({
+                formatters_by_ft = {
+                    markdown = { "prettier" },
+                    python = { "ruff_format" },
+                },
+                formatters = {
+                    prettier = {
+                        -- reflow paragraphs instead of leaving pasted text on one line
+                        prepend_args = { "--prose-wrap", "always", "--print-width", "80" },
+                    },
+                },
+                format_on_save = function(bufnr)
+                    if vim.bo[bufnr].filetype == "markdown" then
+                        return { timeout_ms = 2000, lsp_format = "fallback" }
+                    end
+                end,
+            })
+        end,
     },
 
     -- markdown preview
@@ -72,7 +88,13 @@ return {
                 mapping = cmp.mapping.preset.insert({
                     ['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
                     ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
-                    ['<C-y>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item
+                    ['<Tab>'] = cmp.mapping(function(fallback)
+                        if cmp.visible() then
+                            cmp.confirm({ select = true }) -- Accept currently selected item
+                        else
+                            fallback()
+                        end
+                    end, { 'i', 's' }),
                     ['<C-Space>'] = cmp.mapping.complete(), -- Trigger completion
                 }),
                 sources = cmp.config.sources({
